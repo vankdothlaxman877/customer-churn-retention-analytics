@@ -1,0 +1,5 @@
+purchase_cohort,customers,customer_pct,churn_rate_pct,avg_ltv
+5+ Orders (Habitual),1828,36.56,18.33,22459.6
+2-4 Orders (Developing),1666,33.32,25.87,6019.83
+1 Order (Single Buyer),1096,21.92,86.77,1290.14
+0 Orders (Never Converted),410,8.2,100.0,0.0

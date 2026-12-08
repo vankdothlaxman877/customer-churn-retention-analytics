@@ -1,0 +1,19 @@
+device_type,stage_order,funnel_stage,sessions,step_dropoff_pct
+Desktop Web,1,1 - App / Site Visit,4421,0.0
+Desktop Web,2,2 - Product Viewed,3263,26.19
+Desktop Web,3,3 - Added to Cart,1711,47.56
+Desktop Web,4,4 - Checkout Started,1085,36.59
+Desktop Web,5,5 - Payment Completed,898,17.24
+Desktop Web,6,6 - Repeat Purchase (30d),375,58.24
+Mobile App,1,1 - App / Site Visit,9583,0.0
+Mobile App,2,2 - Product Viewed,7157,25.32
+Mobile App,3,3 - Added to Cart,3691,48.43
+Mobile App,4,4 - Checkout Started,2284,38.12
+Mobile App,5,5 - Payment Completed,1900,16.81
+Mobile App,6,6 - Repeat Purchase (30d),782,58.84
+Mobile Web,1,1 - App / Site Visit,5996,0.0
+Mobile Web,2,2 - Product Viewed,4559,23.97
+Mobile Web,3,3 - Added to Cart,2406,47.23
+Mobile Web,4,4 - Checkout Started,1306,45.72
+Mobile Web,5,5 - Payment Completed,938,28.18
+Mobile Web,6,6 - Repeat Purchase (30d),392,58.21

@@ -1,0 +1,10 @@
+subscription_plan,city_tier,customers,churned_customers,churn_rate_pct,avg_order_value
+Free,Tier 3,474,305,64.35,1508.3
+Free,Tier 1,1050,624,59.43,1585.07
+Free,Tier 2,784,452,57.65,1540.19
+Plus,Tier 2,582,193,33.16,2133.84
+Plus,Tier 3,383,125,32.64,2137.86
+Plus,Tier 1,781,243,31.11,2118.15
+Pro,Tier 2,343,72,20.99,2317.05
+Pro,Tier 1,409,78,19.07,2454.09
+Pro,Tier 3,194,35,18.04,2569.04

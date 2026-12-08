@@ -1,0 +1,5 @@
+support_experience,customers,churned_customers,churn_rate_pct,avg_csat
+Slow SLA (> 48h),705,663,94.04,1.88
+Moderate SLA (25-48h),434,183,42.17,4.01
+Fast SLA (<= 24h),677,253,37.37,4.14
+No Support Tickets,3184,1028,32.29,

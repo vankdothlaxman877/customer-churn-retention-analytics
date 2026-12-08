@@ -1,0 +1,7 @@
+stage_order,funnel_stage,sessions,unique_users,pct_of_visits,step_conversion_pct,step_dropoff_pct
+1,1 - App / Site Visit,20000,4906,100.0,100.0,0.0
+2,2 - Product Viewed,14979,4754,74.89,74.89,25.11
+3,3 - Added to Cart,7808,3982,39.04,52.13,47.87
+4,4 - Checkout Started,4675,3049,23.38,59.87,40.13
+5,5 - Payment Completed,3736,2656,18.68,79.91,20.09
+6,6 - Repeat Purchase (30d),1549,1334,7.75,41.46,58.54

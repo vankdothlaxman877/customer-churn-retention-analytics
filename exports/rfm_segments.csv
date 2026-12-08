@@ -1,0 +1,7 @@
+rfm_segment,customer_count,customer_share_pct,avg_recency_days,avg_frequency,avg_order_value,segment_revenue,revenue_share_pct,churn_rate_pct
+Champions,1205,26.25,17.6,8.63,3113.89,33411227.89,63.64,0.0
+At Risk (High Value),675,14.71,146.4,4.51,2213.33,6657512.23,12.68,96.0
+Hibernating / Churned,1436,31.29,161.3,1.71,1452.33,3958227.93,7.54,74.44
+Loyal Customers,294,6.41,43.9,6.05,2160.23,3854316.93,7.34,0.0
+Potential Loyalists,568,12.37,27.5,3.18,1815.07,3333335.59,6.35,0.0
+Need Attention,412,8.98,62.2,2.14,1458.14,1284564.41,2.45,0.0

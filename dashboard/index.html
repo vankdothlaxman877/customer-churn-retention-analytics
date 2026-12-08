@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Churn &amp; Retention Analytics Dashboard</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --navy: #0f172a;
+      --indigo: #4f46e5;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --red: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.15rem; font-weight: 600; }
+    header p { font-size: 0.82rem; color: #cbd5e1; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      padding: 10px 28px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    main { max-width: 1260px; margin: 20px auto; padding: 0 20px 36px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--indigo);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 6px; color: var(--navy); }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .card h2 { font-size: 0.98rem; color: var(--navy); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .funnel-row { display: grid; grid-template-columns: 185px 1fr 125px; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.84rem; }
+    .bar-track { background: #e2e8f0; border-radius: 4px; height: 18px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .b-green { background: #dcfce7; color: #166534; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+    select { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.86rem; background: #fff; }
+    .hidden { display: none; }
+    .action-item { border-left: 3px solid var(--indigo); padding: 8px 12px; background: #f8fafc; margin-bottom: 10px; border-radius: 0 6px 6px 0; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Customer Churn &amp; Retention Analytics Dashboard</h1>
+      <p>Relational SQL (4 Tables) + Power BI Star Schema · RFM Segmentation &amp; Funnel Drop-Off Analysis</p>
+    </div>
+    <div style="font-size:0.82rem; color:#94a3b8;">Vankdoth Laxman · Portfolio Project 2</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('overview', this)">1. Retention &amp; Churn KPIs</button>
+    <button class="tab-btn" onclick="showTab('rfm', this)">2. RFM Segmentation</button>
+    <button class="tab-btn" onclick="showTab('funnel', this)">3. Funnel Drop-Off &amp; Retention Plan</button>
+  </div>
+
+  <main>
+    <div class="kpi-grid" id="kpis"></div>
+
+    <!-- PAGE 1 -->
+    <section id="tab-overview">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Churn Rate by Subscription Plan &amp; City Tier</h2>
+          <table id="plan-table"></table>
+        </div>
+        <div class="card">
+          <h2>Purchase Frequency Cohort vs. Churn &amp; LTV</h2>
+          <table id="cohort-table"></table>
+          <div style="margin-top:14px;">
+            <h2>Support Ticket SLA Impact on Churn</h2>
+            <table id="sla-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="tab-rfm" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>RFM Segment Revenue Share</h2>
+          <div id="rfm-bars"></div>
+        </div>
+        <div class="card">
+          <h2>RFM Segment Metrics (Recency, Frequency, AOV, Churn)</h2>
+          <table id="rfm-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="tab-funnel" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>
+            User Journey Funnel Drop-Off
+            <select id="dev-filter" onchange="renderFunnel()">
+              <option value="ALL">All Devices (20,000 Sessions)</option>
+              <option value="Mobile App">Mobile App</option>
+              <option value="Mobile Web">Mobile Web</option>
+              <option value="Desktop Web">Desktop Web</option>
+            </select>
+          </h2>
+          <div id="funnel-bars"></div>
+        </div>
+        <div class="card">
+          <h2>Retention &amp; Drop-Off Mitigation Playbook</h2>
+          <div class="action-item">
+            <strong>1. Recover High-Value At-Risk Segment (675 users, ₹66.6L revenue):</strong>
+            Trigger automated 15% win-back vouchers at Day 60 of inactivity before crossing the 90-day churn threshold.
+          </div>
+          <div class="action-item">
+            <strong>2. Fix Mobile Web Checkout &amp; Payment Drop-Off (45.7% / 28.2%):</strong>
+            Enable one-tap UPI intent &amp; saved guest checkout on Mobile Web to align payment drop-off with Mobile App (16.8%).
+          </div>
+          <div class="action-item">
+            <strong>3. Bridge the 1st-to-2nd Order Cliff (86.8% single-buyer churn):</strong>
+            Send a time-bound 2nd-order welcome incentive within 14 days of first delivery; repeat buyers (2–4 orders) cut churn to 25.9%.
+          </div>
+          <div class="action-item">
+            <strong>4. Enforce &lt;24h Support Ticket SLA:</strong>
+            Tickets resolved &gt;48h show 94.0% churn and 1.88 CSAT vs. 37.4% churn under 24h SLA. Prioritize delivery/payment tickets automatically.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="dashboard_data.js"></script>
+  <script>
+    const D = window.DASHBOARD_DATA;
+    function showTab(id, btn) {
+      ["overview", "rfm", "funnel"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== id);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    const k = D.kpis;
+    document.getElementById("kpis").innerHTML = [
+      { label: "Total Customers", val: k.total_customers.toLocaleString(), sub: `${D.counts.orders.toLocaleString()} orders analyzed` },
+      { label: "Retention Rate", val: `${k.retention_rate_pct}%`, sub: "Active within last 90 days" },
+      { label: "Churn Rate", val: `${k.churn_rate_pct}%`, sub: `${k.churned_customers.toLocaleString()} churned customers` },
+      { label: "Total Revenue", val: `₹${(k.total_revenue / 1e7).toFixed(2)} Cr`, sub: `Overall AOV: ₹${k.overall_aov.toLocaleString()}` },
+      { label: "Churned Base Rev", val: `₹${(k.churned_historical_revenue / 1e5).toFixed(1)} L`, sub: "Historical revenue at risk" },
+      { label: "Journey Events", val: D.counts.journey_events.toLocaleString(), sub: "20,000 funnel sessions" },
+    ].map(c => `
+      <div class="kpi">
+        <div class="label">${c.label}</div>
+        <div class="val">${c.val}</div>
+        <div class="sub">${c.sub}</div>
+      </div>`).join("");
+
+    document.getElementById("plan-table").innerHTML = `
+      <thead><tr><th>Plan</th><th>City Tier</th><th>Customers</th><th>AOV</th><th>Churn %</th></tr></thead>
+      <tbody>${D.plan_tier_churn.map(r => `
+        <tr>
+          <td><strong>${r.subscription_plan}</strong></td>
+          <td>${r.city_tier}</td>
+          <td>${r.customers}</td>
+          <td>₹${Math.round(r.avg_order_value).toLocaleString()}</td>
+          <td><span class="badge ${r.churn_rate_pct >= 50 ? "b-red" : r.churn_rate_pct >= 30 ? "b-amber" : "b-green"}">${r.churn_rate_pct}%</span></td>
+        </tr>`).join("")}
+      </tbody>`;
+
+    document.getElementById("cohort-table").innerHTML = `
+      <thead><tr><th>Purchase Cohort</th><th>Users %</th><th>Avg LTV</th><th>Churn %</th></tr></thead>
+      <tbody>${D.purchase_cohorts.map(r => `
+        <tr>
+          <td>${r.purchase_cohort}</td>
+          <td>${r.customer_pct}%</td>
+          <td>₹${Math.round(r.avg_ltv).toLocaleString()}</td>
+          <td><span class="badge ${r.churn_rate_pct >= 50 ? "b-red" : r.churn_rate_pct >= 25 ? "b-amber" : "b-green"}">${r.churn_rate_pct}%</span></td>
+        </tr>`).join("")}
+      </tbody>`;
+
+    document.getElementById("sla-table").innerHTML = `
+      <thead><tr><th>Support Experience</th><th>Customers</th><th>Avg CSAT</th><th>Churn %</th></tr></thead>
+      <tbody>${D.support_sla.map(r => `
+        <tr>
+          <td>${r.support_experience}</td>
+          <td>${r.customers}</td>
+          <td>${r.avg_csat ?? "N/A"}</td>
+          <td><span class="badge ${r.churn_rate_pct >= 60 ? "b-red" : r.churn_rate_pct >= 38 ? "b-amber" : "b-green"}">${r.churn_rate_pct}%</span></td>
+        </tr>`).join("")}
+      </tbody>`;
+
+    document.getElementById("rfm-bars").innerHTML = D.rfm_segments.map(s => `
+      <div class="funnel-row">
+        <div><strong>${s.rfm_segment}</strong><br><span style="color:#64748b;font-size:0.75rem;">${s.customer_count} users</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, s.revenue_share_pct)}%;background:${s.churn_rate_pct > 50 ? "#dc2626" : "#4f46e5"}"></div></div>
+        <div style="text-align:right;font-weight:700;">${s.revenue_share_pct}% Rev</div>
+      </div>`).join("");
+
+    document.getElementById("rfm-table").innerHTML = `
+      <thead><tr><th>Segment</th><th>Recency</th><th>Freq</th><th>AOV</th><th>Churn %</th></tr></thead>
+      <tbody>${D.rfm_segments.map(s => `
+        <tr>
+          <td><strong>${s.rfm_segment}</strong></td>
+          <td>${s.avg_recency_days}d</td>
+          <td>${s.avg_frequency}</td>
+          <td>₹${Math.round(s.avg_order_value).toLocaleString()}</td>
+          <td><span class="badge ${s.churn_rate_pct >= 50 ? "b-red" : "b-green"}">${s.churn_rate_pct}%</span></td>
+        </tr>`).join("")}
+      </tbody>`;
+
+    function renderFunnel() {
+      const dev = document.getElementById("dev-filter").value;
+      const rows = dev === "ALL"
+        ? D.funnel_overall
+        : D.funnel_by_device.filter(r => r.device_type === dev);
+      const top = rows[0].sessions;
+      document.getElementById("funnel-bars").innerHTML = rows.map(r => {
+        const w = Math.round((r.sessions / top) * 100);
+        return `
+          <div class="funnel-row">
+            <div><strong>${r.funnel_stage}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#0d9488"></div></div>
+            <div style="text-align:right;">
+              <strong>${r.sessions.toLocaleString()}</strong>
+              <span style="color:#dc2626;font-size:0.74rem;">${r.step_dropoff_pct > 0 ? `(-${r.step_dropoff_pct}%)` : ""}</span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    renderFunnel();
+  </script>
+</body>
+</html>
